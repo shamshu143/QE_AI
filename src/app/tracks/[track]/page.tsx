@@ -36,7 +36,7 @@ export default function TrackPage({ params }: { params: Promise<{ track: string 
       <div className="mt-8 grid gap-2.5">
         {lessonList.map((l, idx) => (
           <Link key={l.slug} href={`/learn/${t.slug}/${l.slug}`} className="group flex gap-4 p-4 sm:p-5 rounded-xl border border-border bg-card card-hover duration-300">
-            <div className="h-10 w-10 rounded-lg bg-muted border border-border flex items-center justify-center font-extrabold text-sm shrink-0 group-hover:bg-gradient-to-br group-hover:from-[#00d68f] group-hover:to-[#06b6d4] group-hover:text-[#111214] group-hover:border-transparent transition-all duration-300">
+            <div className="h-10 w-10 rounded-lg bg-muted border border-border flex items-center justify-center font-extrabold text-sm shrink-0 group-hover:bg-gradient-to-br group-hover:from-[#00c9a7] group-hover:to-[#06b6d4] group-hover:text-[#0a0b0e] group-hover:border-transparent transition-all duration-300">
               {idx + 1}
             </div>
             <div className="flex-1 min-w-0">

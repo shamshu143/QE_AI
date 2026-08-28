@@ -28,7 +28,7 @@ export function Header() {
         <div className="flex h-16 items-center justify-between gap-4">
           {/* Logo */}
           <Link href="/" className="flex items-center gap-2.5 shrink-0 group">
-            <div className="h-9 w-9 rounded-xl bg-gradient-to-br from-[#00d68f] to-[#06b6d4] flex items-center justify-center text-[#111214] font-extrabold text-sm tracking-tight shadow-md shadow-emerald-600/20 group-hover:shadow-emerald-600/30 transition-shadow">
+            <div className="h-9 w-9 rounded-xl bg-gradient-to-br from-[#00c9a7] to-[#06b6d4] flex items-center justify-center text-[#0a0b0e] font-extrabold text-sm tracking-tight shadow-md shadow-primary/20 group-hover:shadow-primary/30 transition-shadow">
               T<span className="text-cyan-800">AI</span>
             </div>
             <div className="hidden sm:block">
@@ -80,7 +80,7 @@ export function Header() {
               href="https://instagram.com/shamshutalks"
               target="_blank"
               rel="noopener noreferrer"
-              className="hidden sm:inline-flex h-8 px-3 rounded-lg bg-gradient-to-r from-[#00d68f] to-[#06b6d4] text-[#111214] text-[11px] font-bold items-center gap-1 hover:opacity-90 transition-all shadow-sm shadow-emerald-600/20"
+              className="hidden sm:inline-flex h-8 px-3 rounded-lg bg-gradient-to-r from-[#00c9a7] to-[#06b6d4] text-[#0a0b0e] text-[11px] font-bold items-center gap-1 hover:opacity-90 transition-all shadow-sm shadow-primary/20"
             >
               @shamshutalks <ArrowUpRight className="h-3 w-3" />
             </a>
@@ -125,7 +125,7 @@ export function Header() {
                   {item.label}
                 </Link>
               ))}
-              <a href="https://instagram.com/shamshutalks" target="_blank" className="mt-1.5 h-9 rounded-lg bg-gradient-to-r from-[#00d68f] to-[#06b6d4] text-[#111214] flex items-center justify-center font-bold text-sm gap-1">
+              <a href="https://instagram.com/shamshutalks" target="_blank" className="mt-1.5 h-9 rounded-lg bg-gradient-to-r from-[#00c9a7] to-[#06b6d4] text-[#0a0b0e] flex items-center justify-center font-bold text-sm gap-1">
                 Follow @shamshutalks <ArrowUpRight className="h-3.5 w-3.5" />
               </a>
             </nav>

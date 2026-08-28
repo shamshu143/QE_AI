@@ -1,11 +1,14 @@
 "use client"
 import Link from "next/link"
 import { motion } from "framer-motion"
-import { ArrowRight, BookOpen, ChevronRight, ArrowUpRight } from "lucide-react"
+import { ArrowRight, BookOpen, ChevronRight, ArrowUpRight, Sparkles, Zap, Brain, Target } from "lucide-react"
 import { useStore } from "@/lib/store"
 import { dict } from "@/lib/dictionary"
 import { tracks } from "@/lib/tracks"
 import { lessons, searchLessons } from "@/lib/lessons"
+import { FloatingParticles, StatsGrid } from "@/components/diagrams"
+
+const ease = [0.16, 1, 0.3, 1] as const
 
 export default function Home() {
   const { searchQuery } = useStore()
@@ -13,11 +16,11 @@ export default function Home() {
   const filtered = searchQuery ? searchLessons(searchQuery) : []
 
   return (
-    <div className="min-h-screen">
+    <div className="min-h-screen relative z-10">
       {/* Search overlay */}
       {searchQuery && filtered.length > 0 && (
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 pt-6">
-          <div className="rounded-2xl border border-border bg-card p-4 shadow-elevated">
+          <div className="card-neural p-4 shadow-elevated">
             <div className="text-sm font-bold mb-3">Search results for &quot;{searchQuery}&quot; — {filtered.length} lessons</div>
             <div className="grid gap-1.5">
               {filtered.map(l => (
@@ -34,10 +37,11 @@ export default function Home() {
         </div>
       )}
 
-      {/* ═══ HERO ═══ */}
+      {/* ═══ HERO — Neural Terminal ═══ */}
       <section className="relative overflow-hidden">
         <div className="absolute inset-0 mesh-gradient" />
         <div className="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-background" />
+        <FloatingParticles />
 
         {/* Decorative orbs */}
         <div className="absolute top-16 left-[8%] h-80 w-80 rounded-full bg-primary/8 blur-[100px]" />
@@ -47,8 +51,8 @@ export default function Home() {
         <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 pt-14 pb-20 sm:pt-20 sm:pb-24">
           <div className="grid lg:grid-cols-[1.15fr_0.85fr] gap-12 items-center">
             {/* Left — Text */}
-            <motion.div initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}>
-              <div className="inline-flex items-center gap-2 rounded-full bg-primary/8 border border-primary/15 px-3 py-1.5 text-xs font-bold text-primary mb-6">
+            <motion.div initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7, ease }}>
+              <div className="inline-flex items-center gap-2 rounded-full border border-primary/15 bg-primary/8 px-3 py-1.5 text-xs font-bold text-primary mb-6">
                 <span className="h-1.5 w-1.5 rounded-full bg-emerald-500 animate-pulse" />
                 {d.hero.badge}
               </div>
@@ -64,10 +68,10 @@ export default function Home() {
               </p>
 
               <div className="flex flex-wrap gap-3 mb-10">
-                <Link href="/tracks" className="btn-primary inline-flex items-center gap-2">
+                <Link href="/tracks" className="btn-neural btn-neural-primary">
                   {d.hero.ctaPrimary} <ArrowRight className="h-4 w-4" />
                 </Link>
-                <Link href="/tracks" className="btn-secondary inline-flex items-center gap-2">
+                <Link href="/tracks" className="btn-neural btn-neural-secondary">
                   {d.hero.ctaSecondary}
                 </Link>
               </div>
@@ -75,7 +79,7 @@ export default function Home() {
               {/* Stats */}
               <div className="grid grid-cols-4 gap-3 max-w-[400px]">
                 {d.hero.stats.map(s => (
-                  <div key={s.label} className="rounded-xl bg-card/80 backdrop-blur border border-border/50 p-3 text-center card-hover">
+                  <div key={s.label} className="card-neural p-3 text-center">
                     <div className="text-xl font-extrabold tracking-tight gradient-text">{s.value}</div>
                     <div className="text-[9px] font-bold text-muted-foreground uppercase tracking-[0.15em] mt-0.5">{s.label}</div>
                   </div>
@@ -83,41 +87,38 @@ export default function Home() {
               </div>
             </motion.div>
 
-            {/* Right — Bento Preview */}
-            <motion.div initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7, delay: 0.12, ease: [0.16, 1, 0.3, 1] }} className="relative">
-              <div className="rounded-2xl border border-border bg-card p-5 sm:p-6 shadow-elevated relative overflow-hidden">
-                <div className="flex items-center justify-between mb-4">
-                  <div className="flex items-center gap-1.5">
-                    <div className="h-2.5 w-2.5 rounded-full bg-red-400" />
-                    <div className="h-2.5 w-2.5 rounded-full bg-yellow-400" />
-                    <div className="h-2.5 w-2.5 rounded-full bg-green-400" />
-                  </div>
-                  <div className="text-[10px] font-mono text-muted-foreground">testai-gurukulam • 78 lessons</div>
+            {/* Right — Neural Terminal */}
+            <motion.div initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7, delay: 0.12, ease }} className="relative">
+              <div className="terminal-window shadow-elevated">
+                <div className="terminal-header">
+                  <div className="terminal-dot bg-red-400" />
+                  <div className="terminal-dot bg-yellow-400" />
+                  <div className="terminal-dot bg-green-400" />
+                  <div className="text-[10px] font-mono text-muted-foreground ml-2">testai-gurukulam • 78 lessons</div>
                 </div>
-
-                <div className="grid grid-cols-2 gap-2.5 mb-4">
-                  {tracks.slice(0, 4).map(t => (
-                    <div key={t.slug} className={`rounded-xl p-3.5 text-white bg-gradient-to-br ${t.gradient} relative overflow-hidden`}>
-                      <div className="absolute -right-4 -top-4 h-16 w-16 rounded-full bg-white/10 blur-xl" />
-                      <div className="text-base mb-0.5">{t.icon}</div>
-                      <div className="font-bold text-xs leading-tight">{t.title}</div>
-                      <div className="text-[10px] opacity-70 mt-0.5">{t.lessons} lessons</div>
-                    </div>
-                  ))}
-                </div>
-
-                <div className="rounded-xl bg-muted/60 p-4">
-                  <div className="flex items-center gap-2 text-xs font-semibold mb-2">
-                    <div className="h-6 w-6 rounded-lg bg-gradient-to-br from-[#00d68f] to-[#06b6d4] flex items-center justify-center text-[#111214] text-[9px] font-black">SS</div>
-                    Shamshuddin Shaik • AI Teacher
+                <div className="terminal-body">
+                  <div className="mb-3 text-primary font-bold">$ teach-ai --track ai-foundations</div>
+                  <div className="mb-2">
+                    <span className="text-accent">Loading</span> 78 lessons across 15 tracks...
                   </div>
-                  <div className="text-xs leading-relaxed text-muted-foreground">
-                    &quot;AI is the science of making machines think — maths + data + algorithms. I teach it so simply a 10th-grader gets it.&quot;
+                  <div className="mb-2">
+                    <span className="text-amber-400">Each lesson:</span> 4000-7000+ words, pure English
                   </div>
-                  <div className="flex gap-1.5 mt-2.5">
-                    <span className="text-[10px] px-2 py-0.5 rounded-md bg-card border border-border font-bold">EN</span>
-                    <span className="text-[10px] px-2 py-0.5 rounded-md bg-card border border-border font-bold">Tester Lens</span>
+                  <div className="mb-3">
+                    <span className="text-emerald-400">✓</span> Animated diagrams for every concept
                   </div>
+                  <div className="flex gap-2 mb-3">
+                    {tracks.slice(0, 5).map(t => (
+                      <div key={t.slug} className="flex items-center gap-1 rounded-md border border-white/10 bg-white/5 px-2 py-0.5 text-[10px]">
+                        <span>{t.icon}</span>
+                        <span className="text-foreground">{t.title.split(" ")[0]}</span>
+                      </div>
+                    ))}
+                  </div>
+                  <div className="text-emerald-400 font-bold">
+                    → Ready! 500,000+ testers learning AI
+                  </div>
+                  <div className="mt-2 h-4 w-0.5 bg-foreground animate-[blink_1s_infinite]" />
                 </div>
               </div>
 
@@ -133,8 +134,8 @@ export default function Home() {
         </div>
       </section>
 
-      {/* ═══ TRACKS ═══ */}
-      <section className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-14">
+      {/* ═══ TRACKS — Neural Cards ═══ */}
+      <section className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-14 relative z-10">
         <div className="flex flex-wrap items-end justify-between gap-4 mb-8">
           <div>
             <h2 className="text-2xl sm:text-3xl font-extrabold tracking-tight">{d.tracksTitle}</h2>
@@ -148,13 +149,13 @@ export default function Home() {
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
           {tracks.map((t, i) => (
             <motion.div key={t.slug} initial={{ opacity: 0, y: 16 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: i * 0.04, duration: 0.5 }}>
-              <Link href={`/tracks/${t.slug}`} className="group block rounded-2xl border border-border bg-card overflow-hidden card-hover card-glow">
+              <Link href={`/tracks/${t.slug}`} className="group block card-neural overflow-hidden">
                 <div className={`h-24 bg-gradient-to-br ${t.gradient} p-4 relative overflow-hidden`}>
                   <div className="absolute -right-8 -top-8 h-24 w-24 rounded-full bg-white/15 blur-2xl" />
                   <div className="relative">
                     <div className="h-8 w-8 rounded-lg bg-white/15 backdrop-blur flex items-center justify-center text-base border border-white/20">{t.icon}</div>
                     <div className="mt-2 inline-flex items-center gap-1 rounded-full bg-white/15 backdrop-blur border border-white/20 px-2 py-0.5 text-[10px] font-bold text-white">
-                      {t.category === "aiml" ? "AIML" : "LLM"} • {t.lessons} lessons
+                      {t.category === "aiml" ? "AIML" : t.category === "llm" ? "LLM" : "Prompt"} • {t.lessons} lessons
                     </div>
                   </div>
                 </div>
@@ -171,27 +172,29 @@ export default function Home() {
         </div>
       </section>
 
-      {/* ═══ WHY ═══ */}
-      <section className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-14">
-        <div className="rounded-2xl border border-border bg-card p-6 sm:p-8 lg:p-10 shadow-soft">
+      {/* ═══ WHY — Unique Value Props ═══ */}
+      <section className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-14 relative z-10">
+        <div className="card-neural p-6 sm:p-8 lg:p-10 shadow-soft">
           <div className="max-w-xl mb-8">
             <h2 className="text-2xl sm:text-3xl font-extrabold tracking-tight">{d.why.title}</h2>
             <p className="text-muted-foreground mt-1.5 text-[15px]">{d.why.subtitle}</p>
           </div>
           <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-3">
-            {d.why.cards.map(card => (
-              <div key={card.title} className="rounded-xl bg-muted/50 p-5 border border-border/50 card-hover">
-                <div className="h-10 w-10 rounded-xl bg-gradient-to-br from-primary/10 to-accent/10 flex items-center justify-center text-base mb-3">{card.icon}</div>
-                <div className="font-bold text-sm">{card.title}</div>
-                <div className="text-sm text-muted-foreground leading-relaxed mt-1">{card.desc}</div>
-              </div>
+            {d.why.cards.map((card, i) => (
+              <motion.div key={card.title} initial={{ opacity: 0, y: 12 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: i * 0.06, duration: 0.4 }}>
+                <div className="rounded-xl bg-muted/50 p-5 border border-border/50 card-hover h-full">
+                  <div className="h-10 w-10 rounded-xl bg-gradient-to-br from-primary/10 to-accent/10 flex items-center justify-center text-base mb-3">{card.icon}</div>
+                  <div className="font-bold text-sm">{card.title}</div>
+                  <div className="text-sm text-muted-foreground leading-relaxed mt-1">{card.desc}</div>
+                </div>
+              </motion.div>
             ))}
           </div>
         </div>
       </section>
 
       {/* ═══ HOW IT WORKS ═══ */}
-      <section className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-14">
+      <section className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-14 relative z-10">
         <div className="text-center mb-10">
           <h2 className="text-2xl sm:text-3xl font-extrabold tracking-tight">How It Works</h2>
           <p className="text-muted-foreground mt-1.5 max-w-md mx-auto text-[15px]">Learn AI in 4 simple steps — from zero to shipping.</p>
@@ -204,7 +207,7 @@ export default function Home() {
             { step: "04", icon: "⚡", title: "Play in Playground", desc: "Interactive demos — metrics, tokens, cost, drift simulator." },
           ].map((item, i) => (
             <motion.div key={item.step} initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: i * 0.08, duration: 0.5 }} className="relative">
-              <div className="rounded-xl border border-border bg-card p-5 text-center card-hover h-full">
+              <div className="card-neural p-5 text-center h-full">
                 <div className="text-3xl font-extrabold gradient-text opacity-25 mb-1">{item.step}</div>
                 <div className="text-2xl mb-2">{item.icon}</div>
                 <div className="font-bold text-sm">{item.title}</div>
@@ -219,8 +222,8 @@ export default function Home() {
       </section>
 
       {/* ═══ AUTHOR ═══ */}
-      <section className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-14">
-        <div className="rounded-2xl overflow-hidden border border-border bg-gradient-to-br from-[#00d68f] via-[#06b6d4] to-[#818cf8] p-[1px]">
+      <section className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-14 relative z-10">
+        <div className="rounded-2xl overflow-hidden border border-border bg-gradient-to-br from-[#00c9a7] via-[#06b6d4] to-[#818cf8] p-[1px]">
           <div className="rounded-[15px] bg-card p-6 sm:p-8 lg:p-10">
             <div className="grid lg:grid-cols-[1.2fr_0.8fr] gap-8 items-center">
               <div>
@@ -230,17 +233,17 @@ export default function Home() {
                 <h3 className="text-2xl sm:text-3xl font-extrabold tracking-tight">{d.author.name}</h3>
                 <p className="text-muted-foreground leading-relaxed mt-3 max-w-xl text-[15px]">{d.author.bio}</p>
                 <div className="flex flex-wrap gap-3 mt-5">
-                  <a href="https://instagram.com/shamshutalks" target="_blank" className="btn-primary inline-flex items-center gap-1.5 text-sm">
+                  <a href="https://instagram.com/shamshutalks" target="_blank" className="btn-neural btn-neural-primary text-sm">
                     Instagram <ArrowUpRight className="h-3.5 w-3.5" />
                   </a>
-                  <a href="https://youtube.com/@shamshutalks" target="_blank" className="btn-secondary inline-flex items-center gap-1.5 text-sm">
+                  <a href="https://youtube.com/@shamshutalks" target="_blank" className="btn-neural btn-neural-secondary text-sm">
                     YouTube <ArrowUpRight className="h-3.5 w-3.5" />
                   </a>
                 </div>
               </div>
               <div className="rounded-xl bg-muted/50 border border-border/50 p-5">
                 <div className="flex items-center gap-3 mb-4">
-                  <div className="h-11 w-11 rounded-xl bg-gradient-to-br from-[#00d68f] to-[#06b6d4] flex items-center justify-center text-[#111214] font-extrabold text-sm">SS</div>
+                  <div className="h-11 w-11 rounded-xl bg-gradient-to-br from-[#00c9a7] to-[#06b6d4] flex items-center justify-center text-[#0a0b0e] font-extrabold text-sm">SS</div>
                   <div>
                     <div className="font-bold text-sm">Shamshuddin Shaik</div>
                     <div className="text-[11px] text-muted-foreground">AI Teacher • 15+ yrs • For Testers</div>
@@ -256,7 +259,7 @@ export default function Home() {
                   ))}
                 </div>
                 <div className="mt-4 grid grid-cols-3 gap-2 text-center">
-                  {[["78", "Lessons"], ["15", "Tracks"], ["\u221E", "Curiosity"]].map(([v, l]) => (
+                  {[["78", "Lessons"], ["15", "Tracks"], ["∞", "Curiosity"]].map(([v, l]) => (
                     <div key={l} className="rounded-lg bg-card border border-border p-2.5">
                       <div className="font-extrabold gradient-text text-lg">{v}</div>
                       <div className="text-[9px] uppercase tracking-widest text-muted-foreground font-bold">{l}</div>
@@ -270,14 +273,14 @@ export default function Home() {
       </section>
 
       {/* ═══ FEATURED LESSONS ═══ */}
-      <section className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 pb-20">
+      <section className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 pb-20 relative z-10">
         <div className="flex items-center justify-between mb-6">
           <h3 className="text-lg font-extrabold tracking-tight flex items-center gap-2"><BookOpen className="h-4 w-4 text-primary" /> Featured lessons</h3>
           <Link href="/tracks" className="text-sm font-bold text-primary hover:underline inline-flex items-center gap-1">Browse all <ChevronRight className="h-3.5 w-3.5" /></Link>
         </div>
         <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-3">
           {lessons.slice(0, 6).map(l => (
-            <Link key={`${l.trackSlug}-${l.slug}`} href={`/learn/${l.trackSlug}/${l.slug}`} className="rounded-xl border border-border bg-card p-4 card-hover">
+            <Link key={`${l.trackSlug}-${l.slug}`} href={`/learn/${l.trackSlug}/${l.slug}`} className="card-neural p-4">
               <div className="text-[10px] font-bold text-primary uppercase tracking-widest">{l.trackTitle}</div>
               <div className="font-bold text-[15px] leading-tight mt-0.5 line-clamp-2">{l.title}</div>
               <div className="text-sm text-muted-foreground line-clamp-2 mt-1">{l.excerpt?.slice(0, 200) || ""}</div>

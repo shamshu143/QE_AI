@@ -23,7 +23,7 @@ export function Footer() {
             {/* Brand */}
             <div className="md:col-span-5">
               <Link href="/" className="flex items-center gap-2.5 mb-4 group">
-                <div className="h-9 w-9 rounded-xl bg-gradient-to-br from-[#00d68f] to-[#06b6d4] flex items-center justify-center text-[#111214] font-extrabold text-sm shadow-md shadow-emerald-600/20">
+                <div className="h-9 w-9 rounded-xl bg-gradient-to-br from-[#00c9a7] to-[#06b6d4] flex items-center justify-center text-[#0a0b0e] font-extrabold text-sm shadow-md shadow-primary/20">
                   T<span className="text-cyan-800">AI</span>
                 </div>
                 <div>

@@ -111,7 +111,7 @@ export function LessonClient({ lesson, track, prev, next, trackLessons, idx }: {
               <span className="inline-flex items-center gap-1.5 rounded-lg bg-white/15 backdrop-blur border border-white/20 px-3 py-1.5 text-[11px] font-bold">
                 <Clock className="h-3 w-3" /> {lesson.readingMinutes} {d.lesson.readingTime}
               </span>
-              <span className="inline-flex items-center gap-1.5 rounded-lg bg-white text-[#00d68f] px-3 py-1.5 text-[11px] font-bold">
+              <span className="inline-flex items-center gap-1.5 rounded-lg bg-white text-[#00c9a7] px-3 py-1.5 text-[11px] font-bold">
                 English • 4K+ Words
               </span>
               <button onClick={() => navigator.share ? navigator.share({ title: lesson.title, url: location.href }) : navigator.clipboard.writeText(location.href)} className="inline-flex items-center gap-1.5 rounded-lg bg-white/15 backdrop-blur border border-white/20 px-3 py-1.5 text-[11px] font-bold hover:bg-white/20 transition-colors">
@@ -157,7 +157,7 @@ export function LessonClient({ lesson, track, prev, next, trackLessons, idx }: {
           if (!diagramInfo) return null
           return (
             <motion.div initial={{ opacity: 0, y: 10 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} className="mt-6 rounded-xl border border-border bg-card overflow-hidden">
-              <div className="bg-gradient-to-r from-[#00d68f] via-[#06b6d4] to-[#0ea5e9] p-4 text-white flex items-center gap-2">
+              <div className="bg-gradient-to-r from-[#00c9a7] via-[#06b6d4] to-[#0ea5e9] p-4 text-white flex items-center gap-2">
                 <Eye className="h-4 w-4" />
                 <span className="font-bold text-sm">{d.lesson.visual}</span>
                 <span className="ml-auto text-[10px] bg-white/20 backdrop-blur px-2 py-0.5 rounded-md font-bold">Interactive</span>
@@ -178,9 +178,9 @@ export function LessonClient({ lesson, track, prev, next, trackLessons, idx }: {
         {/* Content — AI Teacher Card */}
         <div className="mt-6 rounded-xl border border-border bg-card overflow-hidden">
           {/* AI Teacher Header */}
-          <div className="bg-gradient-to-r from-[#00d68f]/10 via-[#06b6d4]/10 to-[#0ea5e9]/10 p-5 border-b border-border">
+              <div className="bg-gradient-to-r from-[#00c9a7]/10 via-[#06b6d4]/10 to-[#0ea5e9]/10 p-5 border-b border-border">
             <div className="flex items-center gap-3">
-              <div className="h-10 w-10 rounded-xl bg-gradient-to-br from-[#00d68f] to-[#06b6d4] flex items-center justify-center text-white font-extrabold text-sm shadow-md shadow-emerald-600/20">AI</div>
+              <div className="h-10 w-10 rounded-xl bg-gradient-to-br from-[#00c9a7] to-[#06b6d4] flex items-center justify-center text-[#0a0b0e] font-extrabold text-sm shadow-md shadow-primary/20">AI</div>
               <div>
                 <div className="font-bold text-sm">AI Teacher — Shamshuddin Shaik</div>
                 <div className="text-xs text-muted-foreground">@shamshutalks • For Software Employees • {lesson.readingMinutes} {d.lesson.readingTime}</div>
@@ -211,7 +211,7 @@ export function LessonClient({ lesson, track, prev, next, trackLessons, idx }: {
         {/* Tester Lens */}
         <motion.div initial={{ opacity: 0, y: 10 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} className="mt-6 rounded-xl border border-primary/20 bg-gradient-to-br from-primary/5 via-accent/3 to-transparent p-6">
           <div className="flex items-center gap-2 font-extrabold text-sm mb-3">
-            <span className="h-8 w-8 rounded-lg bg-gradient-to-br from-[#00d68f] to-[#06b6d4] text-white flex items-center justify-center"><FlaskConical className="h-4 w-4" /></span>
+            <span className="h-8 w-8 rounded-lg bg-gradient-to-br from-[#00c9a7] to-[#06b6d4] text-[#0a0b0e] flex items-center justify-center"><FlaskConical className="h-4 w-4" /></span>
             {lens.title}
             <span className="ml-auto text-[11px] px-2.5 py-1 rounded-md bg-primary text-white font-bold">Tester Lens</span>
           </div>

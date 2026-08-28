@@ -14,12 +14,12 @@ export default function AboutPage() {
 
         <div className="mt-8 rounded-2xl border border-border bg-card p-6 sm:p-8 shadow-elevated">
           <div className="flex gap-4 items-start">
-            <div className="h-16 w-16 rounded-xl bg-gradient-to-br from-[#00d68f] to-[#06b6d4] flex items-center justify-center text-[#111214] font-extrabold text-xl shrink-0 shadow-md shadow-emerald-600/20">SS</div>
+            <div className="h-16 w-16 rounded-xl bg-gradient-to-br from-[#00c9a7] to-[#06b6d4] flex items-center justify-center text-[#0a0b0e] font-extrabold text-xl shrink-0 shadow-md shadow-primary/20">SS</div>
             <div>
               <div className="font-extrabold text-xl">Shamshuddin Shaik</div>
               <div className="text-sm text-muted-foreground">AI Teacher • Software Tester • Content Creator</div>
               <div className="flex gap-2 mt-2">
-                <a href="https://instagram.com/shamshutalks" target="_blank" className="text-xs px-3 py-1.5 rounded-lg bg-gradient-to-r from-[#00d68f] to-[#06b6d4] text-[#111214] font-bold">Instagram @shamshutalks</a>
+                <a href="https://instagram.com/shamshutalks" target="blank" className="text-xs px-3 py-1.5 rounded-lg bg-gradient-to-r from-[#00c9a7] to-[#06b6d4] text-[#0a0b0e] font-bold">Instagram @shamshutalks</a>
                 <a href="https://youtube.com/@shamshutalks" target="_blank" className="text-xs px-3 py-1.5 rounded-lg bg-card border border-border font-bold">YouTube @shamshutalks</a>
               </div>
             </div>
@@ -52,12 +52,12 @@ export default function AboutPage() {
             </div>
           </div>
 
-          <div className="mt-6 rounded-xl bg-gradient-to-br from-[#00d68f] to-[#06b6d4] p-[1px]">
+          <div className="mt-6 rounded-xl bg-gradient-to-br from-[#00c9a7] to-[#06b6d4] p-[1px]">
             <div className="rounded-[10px] bg-card p-5">
               <div className="font-bold text-sm">Follow the journey</div>
               <div className="text-sm text-muted-foreground mt-1">Daily AI breakdowns, reels, and threads — for testers, in English.</div>
               <div className="flex gap-2 mt-3">
-                <a href="https://instagram.com/shamshutalks" target="_blank" className="h-8 px-3 rounded-lg bg-gradient-to-r from-[#00d68f] to-[#06b6d4] text-[#111214] text-[11px] font-bold inline-flex items-center">Instagram</a>
+                <a href="https://instagram.com/shamshutalks" target="blank" className="h-8 px-3 rounded-lg bg-gradient-to-r from-[#00c9a7] to-[#06b6d4] text-[#0a0b0e] text-[11px] font-bold inline-flex items-center">Instagram</a>
                 <a href="https://youtube.com/@shamshutalks" target="_blank" className="h-8 px-3 rounded-lg bg-card border border-border text-[11px] font-bold inline-flex items-center">YouTube</a>
               </div>
             </div>

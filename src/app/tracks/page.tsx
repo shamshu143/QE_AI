@@ -20,7 +20,7 @@ export default function TracksPage() {
           const count = lessons.filter(l => l.trackSlug === t.slug).length
           return (
             <motion.div key={t.slug} initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: i * 0.03 }}>
-              <Link href={`/tracks/${t.slug}`} className="group block rounded-2xl border border-border bg-card overflow-hidden card-hover card-glow">
+              <Link href={`/tracks/${t.slug}`} className="group block card-neural overflow-hidden">
                 <div className={`h-28 bg-gradient-to-br ${t.gradient} p-5 relative overflow-hidden`}>
                   <div className="absolute -right-10 -top-10 h-32 w-32 rounded-full bg-white/15 blur-2xl" />
                   <div className="h-9 w-9 rounded-lg bg-white/15 backdrop-blur flex items-center justify-center text-lg border border-white/20">{t.icon}</div>
